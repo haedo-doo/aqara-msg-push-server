@@ -2,6 +2,15 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
+// CORS 설정 - 모든 도메인 허용
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, token, time, nonce, appkey, sign');
+  if (req.method === 'OPTIONS') return res.status(200).end();
+  next();
+});
+
 // openId별 메시지 저장소
 const messageStore = {};
 
@@ -41,7 +50,6 @@ app.delete('/api/messages', (req, res) => {
   res.json({ code: 0, message: '삭제 완료' });
 });
 
-// Render는 PORT 환경변수를 자동으로 주입
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Push 서버 시작: port ${PORT}`);
