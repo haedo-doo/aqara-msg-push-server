@@ -2,11 +2,13 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 
-// CORS 설정 - 모든 도메인 허용
+// CORS 및 캐시 방지 설정
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, token, time, nonce, appkey, sign');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  res.setHeader('Pragma', 'no-cache');
   if (req.method === 'OPTIONS') return res.status(200).end();
   next();
 });
